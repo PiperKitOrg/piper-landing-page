@@ -92,10 +92,10 @@
 <h2>piper plan</h2>
 <p>Build or reuse a migration plan from the latest schema snapshot. No live target required.</p>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>example</span><button type="button" data-copy="piper plan --target mysql">Copy</button></div>
-  <pre><code>piper plan --target mysql</code></pre>
+  <div class="docs-code-bar"><span>example</span><button type="button" data-copy="piper plan">Copy</button></div>
+  <pre><code>piper plan</code></pre>
 </div>
-<p>Flags: <code>--target</code> (default <code>postgres</code>), <code>--cycle-mode</code>, <code>--strict-mode</code>, <code>--force</code>, <code>--confirm-relationship</code>, <code>--details</code>, <code>--run-id</code>.</p>
+<p>Flags: <code>--cycle-mode</code>, <code>--strict-mode</code>, <code>--force</code>, <code>--confirm-relationship</code>, <code>--details</code>, <code>--run-id</code>. Piper infers the target dialect from the configured target URL.</p>
 
 <h2>piper execute</h2>
 <p>Apply the planned schema and data changes to the target.</p>

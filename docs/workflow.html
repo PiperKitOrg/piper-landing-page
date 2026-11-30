@@ -80,15 +80,14 @@
 
 <h2>Plan</h2>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --target mysql">Copy</button></div>
-  <pre><code>piper plan --target mysql</code></pre>
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan">Copy</button></div>
+  <pre><code>piper plan</code></pre>
 </div>
-<p>Plan maps the saved snapshot to the target dialect and lists warnings. It does not need a live target connection.</p>
+<p>Plan maps the saved snapshot to the configured target URL's dialect and lists warnings. It does not need a live target connection.</p>
 <div class="docs-table-wrap">
 <table class="docs-table">
   <thead><tr><th>Flag</th><th>What it does</th></tr></thead>
   <tbody>
-    <tr><td><code>--target</code></td><td>Target dialect. Default <code>postgres</code>.</td></tr>
     <tr><td><code>--strict-mode</code></td><td>Turn degrading mappings into blockers (exit 4).</td></tr>
     <tr><td><code>--cycle-mode</code></td><td><code>strict</code> (default), <code>defer_constraints</code>, or <code>manual_break</code>.</td></tr>
     <tr><td><code>--confirm-relationship</code></td><td>Confirm a guessed Mongo→SQL relationship.</td></tr>

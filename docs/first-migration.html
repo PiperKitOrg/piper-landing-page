@@ -121,16 +121,16 @@ SQL</code></pre>
 </div>
 
 <h2>3. Point Piper at both databases</h2>
-<p>Prefer environment variables. Put passwords in <code>PIPER_SOURCE_PASSWORD</code> / <code>PIPER_TARGET_PASSWORD</code>, or let Piper prompt.</p>
+<p>Put connection variables in a project-root <code>.env</code>. Piper loads it automatically. Variables already set in the shell win. <code>--no-env</code> skips the file. Put passwords in <code>PIPER_SOURCE_PASSWORD</code> / <code>PIPER_TARGET_PASSWORD</code>, or let Piper prompt.</p>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="export PIPER_SOURCE_URL=&#x27;postgres://user@127.0.0.1:5432/appdb?sslmode=disable&#x27;
-export PIPER_TARGET_URL=&#x27;mysql://user@127.0.0.1:3306/appdb&#x27;
-# export PIPER_SOURCE_PASSWORD=&#x27;…&#x27;
-# export PIPER_TARGET_PASSWORD=&#x27;…&#x27;">Copy</button></div>
-  <pre><code>export PIPER_SOURCE_URL=&#x27;postgres://user@127.0.0.1:5432/appdb?sslmode=disable&#x27;
-export PIPER_TARGET_URL=&#x27;mysql://user@127.0.0.1:3306/appdb&#x27;
-# export PIPER_SOURCE_PASSWORD=&#x27;…&#x27;
-# export PIPER_TARGET_PASSWORD=&#x27;…&#x27;</code></pre>
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="PIPER_SOURCE_URL=postgres://user@127.0.0.1:5432/appdb?sslmode=disable
+PIPER_TARGET_URL=mysql://user@127.0.0.1:3306/appdb
+# PIPER_SOURCE_PASSWORD=…
+# PIPER_TARGET_PASSWORD=…">Copy</button></div>
+  <pre><code>PIPER_SOURCE_URL=postgres://user@127.0.0.1:5432/appdb?sslmode=disable
+PIPER_TARGET_URL=mysql://user@127.0.0.1:3306/appdb
+# PIPER_SOURCE_PASSWORD=…
+# PIPER_TARGET_PASSWORD=…</code></pre>
 </div>
 <p>More options: <a href="connections.html">Connecting databases</a>.</p>
 
@@ -149,23 +149,28 @@ export PIPER_TARGET_URL=&#x27;mysql://user@127.0.0.1:3306/appdb&#x27;
 <div class="docs-out">
   <div class="docs-out-bar">Illustrative output</div>
   <pre>$ piper inspect
-Inspected PostgreSQL · 2 entities
-Run  run_01J…
-Next  piper plan --target &lt;dialect&gt;</pre>
+
+Piper inspect
+
+  Run       run_01J…
+  Source    PostgreSQL
+  Target    MySQL
+  Entities  2
+
+  ✓ Found 2 entities.
+
+Next
+  piper plan</pre>
 </div>
 <p>Piper connects to the source, reads tables and relationships, and writes a schema snapshot to <code>.piper/runs/&lt;run-id&gt;/ir.json</code>. Nothing is written to MySQL yet.</p>
 
 <h2>6. Plan for MySQL</h2>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="./piper plan --target mysql">Copy</button></div>
-  <pre><code>./piper plan --target mysql</code></pre>
-</div>
-<div class="docs-warn">
-  <p><strong>Important</strong></p>
-  <p><code>--target</code> defaults to <code>postgres</code>. For a PostgreSQL source you must pass <code>--target mysql</code> (or <code>mongo</code>). Same-dialect plans are rejected.</p>
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="./piper plan">Copy</button></div>
+  <pre><code>./piper plan</code></pre>
 </div>
 <p>Read the warnings. Piper lists skips, type changes, and anything it will not recreate. The same findings are in the plan JSON if you want to gate on them later with <code>--output json</code>.</p>
-<p>Plan does not need a live target connection. It works from the saved inspect snapshot.</p>
+<p>Plan does not need a live target connection. It works from the saved inspect snapshot and infers the target dialect from your configured target URL.</p>
 
 <h2>7. Execute</h2>
 <div class="docs-code">
@@ -176,8 +181,20 @@ Next  piper plan --target &lt;dialect&gt;</pre>
 <div class="docs-out">
   <div class="docs-out-bar">Illustrative output — real completion copy</div>
   <pre>$ piper execute
-Migration completed.
-Next  piper validate</pre>
+
+Piper migration
+
+  Run            run_01J…
+  Source         PostgreSQL
+  Target         MySQL
+  Status         Completed
+  Rows migrated  128
+  Duration       1.2s
+
+  ✓ Migration completed.
+
+Next
+  piper validate</pre>
 </div>
 
 <div class="docs-warn">

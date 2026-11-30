@@ -91,9 +91,11 @@ mongodb://user@127.0.0.1:27017/appdb</code></pre>
   <li><code>--source-url</code> / <code>--target-url</code></li>
   <li><code>--source-url-file</code> / <code>--target-url-file</code> (file mode must be <code>0600</code> or tighter)</li>
   <li><code>--source-url-stdin</code> / <code>--target-url-stdin</code></li>
-  <li><code>PIPER_SOURCE_URL</code> / <code>PIPER_TARGET_URL</code></li>
+  <li><code>PIPER_SOURCE_URL</code> / <code>PIPER_TARGET_URL</code> already set in the environment</li>
+  <li>the same variables in a project-root <code>.env</code> (loaded automatically; existing variables, including empty ones, win; <code>--no-env</code> skips the file)</li>
   <li><code>source.url</code> / <code>target.url</code> in <code>.piper/config.toml</code> (password-free only)</li>
 </ol>
+<p>Piper parses <code>.env</code> as data. It does not execute it, search parent directories, or write the file. A missing file is ignored. A file that cannot be read or parsed stops the command.</p>
 
 <h2>Passwords</h2>
 <p>Prefer <code>PIPER_SOURCE_PASSWORD</code> and <code>PIPER_TARGET_PASSWORD</code>, or let Piper prompt interactively. Avoid embedding passwords in URLs you save to disk.</p>

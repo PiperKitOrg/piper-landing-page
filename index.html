@@ -85,7 +85,7 @@ code{font-family:var(--mono);font-size:.88em}
 .term-bar b{font-weight:500;color:var(--tfg)}
 .term pre{margin:0;padding:16px 14px 18px;overflow-x:auto;font:400 .8125rem/1.75 var(--mono);tab-size:2}
 .term-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding:10px 14px;border-top:1px solid var(--tline);font-size:.72rem;color:var(--tdim)}
-.d{color:var(--tdim)}.o{color:var(--t-ok)}.w{color:var(--t-warn)}.s{color:var(--t-skip)}.i{color:var(--t-info)}
+.d{color:var(--tdim)}.o{color:var(--t-ok)}.w{color:var(--t-warn)}.s{color:var(--t-skip)}.i{color:var(--t-info)}.fail{color:var(--coral)}
 .ttl{color:var(--glass);font-weight:600}.lbl{color:var(--tdim)}
 .hl{background:rgba(224,179,74,.14);display:inline-block;width:100%}
 .cur{display:inline-block;width:.55em;height:1em;vertical-align:-.15em;background:var(--tfg);animation:blink 1.1s steps(2,start) infinite}
@@ -206,25 +206,39 @@ table.mx{border-collapse:collapse;width:100%;min-width:420px;font:400 .82rem var
 .strict a{display:inline-block;margin-top:14px;color:var(--glass);font-size:.95rem;text-decoration:none}
 .strict a:hover{text-decoration:underline;text-underline-offset:3px}
 /* get */
-.plats{margin-top:24px;border:1px solid var(--line);border-radius:4px;overflow-x:auto}
-.plats table{width:100%;min-width:520px;border-collapse:collapse;font:400 .85rem var(--mono)}
+.get-paths{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 48px;margin-top:36px;align-items:start}
+.get-path{min-width:0;padding-top:20px;border-top:1px solid var(--line)}
+.get-path-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.get-path-head svg{flex:none;color:var(--acc)}
+.get-path-head h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
+.get-path > .lede-sm{color:var(--muted);font-size:.95rem;line-height:1.5;max-width:34em;margin-bottom:18px}
+.plats{border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.plats table{width:100%;min-width:280px;border-collapse:collapse;font:400 .85rem var(--mono)}
 .plats th,.plats td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
 .plats th{background:var(--bg2);font-weight:500;color:var(--muted);font-size:.75rem}
 .plats tr:last-child td{border-bottom:0}
+.plats a{color:var(--acc);text-underline-offset:3px}
 .os{font:600 .95rem var(--body)}.meta{color:var(--muted);font-size:.8rem}
-.steps{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px 12px;padding:16px 0;border-bottom:1px solid var(--line)}
-.steps .n{font:700 1.1rem var(--display);color:var(--acc)}
-.steps p{color:var(--muted);font-size:.97rem}.steps p strong{color:var(--fg);font-weight:600}
-.cmdline{display:flex;align-items:center;gap:12px;margin-top:8px;padding:10px 12px;background:var(--tbg);color:var(--tfg);border:1px solid var(--tline);border-radius:4px;font:400 .85rem var(--mono);min-width:0}
+.note-local{margin-top:16px;padding:14px 16px;border-radius:4px;background:var(--bg2);color:var(--muted);font-size:.92rem;line-height:1.45}
+.path-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem}
+.path-links a{color:var(--acc);text-underline-offset:3px}
+.path-links span{color:var(--muted)}
+.plat-pick{margin:4px 0 18px}
+.plat-pick label{display:block;font:500 .82rem var(--mono);color:var(--muted);margin-bottom:8px}
+.plat-pick select{width:100%;appearance:none;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234A6670' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--fg);font:500 .95rem var(--body)}
+.plat-pick select:focus{outline:2px solid var(--acc);outline-offset:2px}
+.steps{margin:0;padding:0;list-style:none}
+.steps li{padding:0 0 18px}
+.steps li:last-child{padding-bottom:0}
+.steps .n{display:block;font:700 .95rem var(--body);color:var(--fg);margin-bottom:8px}
+.cmdline{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--tbg);color:var(--tfg);border:1px solid var(--tline);border-radius:6px;font:400 .82rem var(--mono);min-width:0}
 .cmdline code{flex:1;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}
 .cmdline button{flex:none;background:transparent;border:1px solid var(--tline);color:var(--tdim);border-radius:3px;font:500 .72rem var(--mono);padding:4px 8px;cursor:pointer}
 .cmdline button:hover{color:var(--tfg)}
-.note-local{margin-top:20px;padding:14px 18px;border-left:3px solid var(--acc);background:var(--bg2);color:var(--muted);font-size:.95rem}
-.note-local strong{color:var(--fg)}
+@media(max-width:800px){.get-paths{grid-template-columns:minmax(0,1fr);gap:36px}}
 
 /* closing */
-.creator{display:flex;gap:22px;align-items:flex-start;margin-top:8px;margin-bottom:48px;padding:28px 32px;border:1px solid #2A4550;border-radius:12px;background:#152F38;color:#F5F7F3;color-scheme:dark}
+.creator{display:flex;gap:22px;align-items:flex-start;margin-top:40px;margin-bottom:48px;padding:28px 32px;border:1px solid #2A4550;border-radius:12px;background:#152F38;color:#F5F7F3;color-scheme:dark}
 .creator img{width:72px;height:72px;border-radius:8px;border:1px solid #3A5A66;flex:none;object-fit:cover}
 .creator h2{font-size:1.35rem;letter-spacing:-.02em;color:#F5F7F3}
 .creator p{margin-top:8px;color:#9BB4BC;font-size:.97rem;max-width:38em;line-height:1.55}
@@ -314,6 +328,8 @@ footer{padding-block:40px 48px;color:var(--muted)}
 <span class="ttl">Piper inspect</span>
 
   <span class="lbl">Run</span>       run_20261031T122133Z_572ulw
+  <span class="lbl">Source</span>    MySQL
+  <span class="lbl">Target</span>    <span class="fail">NULL</span>
   <span class="lbl">Entities</span>  16
 
   <span class="o">✓</span> Found 16 entities.
@@ -357,23 +373,35 @@ footer{padding-block:40px 48px;color:var(--muted)}
 
   <div class="plan-cols">
     <figure class="term plan-term">
-      <div class="term-bar"><b>piper plan --target mongo</b><span>mysql → mongodb</span></div>
+      <div class="term-bar"><b>piper plan</b><span>mysql → mongodb</span></div>
       <div class="term-body">
         <div class="ttl">Piper plan</div>
         <div class="plan-fields">
           <div><span class="lbl">Run</span><span>run_20261031T122133Z_572ulw</span></div>
+          <div><span class="lbl">Source</span><span>MySQL</span></div>
           <div><span class="lbl">Target</span><span>MongoDB</span></div>
-          <div><span class="lbl">Scope</span><span>9 tables, 3 relationships</span></div>
+          <div><span class="lbl">Scope</span><span>9 collections</span></div>
         </div>
         <div class="lbl">Warnings</div>
         <div class="warn-row"><span><span class="w">⚠</span> Decimal values will lose precision as float</span><span class="badge lossy">lossy</span></div>
         <div class="warn-detail">film.rental_rate: Piper will store decimal values as float, which can lose precision.</div>
         <div class="warn-row"><span><span class="w">⚠</span> Views will not be migrated</span><span class="badge skip">skip</span></div>
-        <div class="warn-detail">3 views. Piper could not translate these view definitions for the destination. The destination will not include them.</div>
-        <div class="warn-detail">Affected objects include: actor_info, customer_list, sales_by_store</div>
+        <div class="warn-detail">3 views. Piper does not create views on this destination. The destination will not include them.</div>
+        <div class="warn-detail">Affected objects include:</div>
+        <div class="warn-detail">actor_info</div>
+        <div class="warn-detail">customer_list</div>
+        <div class="warn-detail">sales_by_store</div>
         <div class="warn-row"><span><span class="w">⚠</span> Triggers will not be migrated</span><span class="badge skip">skip</span></div>
         <div class="warn-detail">2 triggers. Piper skips these triggers. The destination will not automatically perform the actions they define.</div>
-        <div class="warn-detail">Affected objects include: ins_film, upd_film</div>
+        <div class="warn-detail">Affected objects include:</div>
+        <div class="warn-detail">ins_film on film</div>
+        <div class="warn-detail">upd_film on film</div>
+        <div class="warn-row"><span><span class="w">⚠</span> 3 foreign key constraints will not be migrated</span><span class="badge skip">skip</span></div>
+        <div class="warn-detail">Relationship fields and their values will be preserved, but MongoDB will not enforce referential integrity or cascading actions.</div>
+        <div class="warn-detail">Affected constraints:</div>
+        <div class="warn-detail">fk_film_language</div>
+        <div class="warn-detail">fk_film_original_language</div>
+        <div class="warn-detail">fk_film_actor</div>
         <div class="lbl plan-next">Next</div>
         <div class="i">piper execute</div>
       </div>
@@ -423,6 +451,10 @@ footer{padding-block:40px 48px;color:var(--muted)}
   <figure class="term">
     <div class="term-bar"><b>piper execute --yes</b><span>mysql → postgres · in progress</span></div>
 <pre><span class="ttl">Piper migration</span>
+
+  <span class="lbl">Source</span>  MySQL
+  <span class="lbl">Target</span>  PostgreSQL
+
   <span class="d">Keep source data unchanged until migration completes.</span>
 
   <span class="o">✓</span> Schema
@@ -497,37 +529,69 @@ footer{padding-block:40px 48px;color:var(--muted)}
 <!-- GET -->
 <section class="step" id="get">
   <span class="step-tag">get piper</span>
-  <h2>Get Piper and read your first plan.</h2>
-  <p class="intro">Download Piper for your platform, or get hands-on with the playground — a ready-to-use environment with Piper and sample databases included.</p>
-  <div class="cols">
-    <div>
-      <div class="plats" id="download">
+  <h2>Get started with Piper.</h2>
+  <p class="intro">Download the standalone binary for your own databases, or clone the playground with sample databases and migration examples included.</p>
+  <div class="get-paths">
+    <div class="get-path" id="download">
+      <div class="get-path-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+        <h3>Standalone binary</h3>
+      </div>
+      <p class="lede-sm">Start with a preconfigured workspace that includes Piper, sample databases, and migration examples.</p>
+      <div class="plats">
         <table>
-          <thead><tr><th scope="col">Platform</th><th scope="col">Binary</th><th scope="col">Playground</th></tr></thead>
+          <thead><tr><th scope="col">Platform</th><th scope="col">Download</th></tr></thead>
           <tbody>
-            <tr><td><span class="os">macOS</span><br><span class="meta">Apple Silicon · arm64</span></td><td><a href="downloads/piper-darwin-arm64" download>piper-darwin-arm64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/darwin-arm64">darwin-arm64</a></td></tr>
-            <tr><td><span class="os">macOS</span><br><span class="meta">Intel · amd64</span></td><td><a href="downloads/piper-darwin-amd64" download>piper-darwin-amd64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/darwin-amd64">darwin-amd64</a></td></tr>
-            <tr><td><span class="os">Linux</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-linux-amd64" download>piper-linux-amd64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/linux-amd64">linux-amd64</a></td></tr>
-            <tr><td><span class="os">Linux</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-linux-arm64" download>piper-linux-arm64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/linux-arm64">linux-arm64</a></td></tr>
-            <tr><td><span class="os">Windows</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-windows-amd64.exe" download>piper-windows-amd64.exe</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/windows-amd64">windows-amd64</a></td></tr>
-            <tr><td><span class="os">Windows</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-windows-arm64.exe" download>piper-windows-arm64.exe</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/windows-arm64">windows-arm64</a></td></tr>
+            <tr><td><span class="os">macOS</span><br><span class="meta">Apple Silicon · arm64</span></td><td><a href="downloads/piper-darwin-arm64" download>darwin-arm64</a></td></tr>
+            <tr><td><span class="os">macOS</span><br><span class="meta">Intel · amd64</span></td><td><a href="downloads/piper-darwin-amd64" download>darwin-amd64</a></td></tr>
+            <tr><td><span class="os">Linux</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-linux-amd64" download>linux-amd64</a></td></tr>
+            <tr><td><span class="os">Linux</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-linux-arm64" download>linux-arm64</a></td></tr>
+            <tr><td><span class="os">Windows</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-windows-amd64.exe" download>windows-amd64.exe</a></td></tr>
+            <tr><td><span class="os">Windows</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-windows-arm64.exe" download>windows-arm64.exe</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="note-local"><strong>No install step.</strong> Drop the binary anywhere and run it. For your own databases, see <a href="docs/connections.html">connections</a> and <a href="docs/first-migration.html">first migration</a>.</p>
+      <p class="note-local">No installation required. Place the binary anywhere and run it.</p>
+      <p class="path-links"><a href="downloads/SHA256SUMS">Verify checksums</a><span aria-hidden="true">·</span><a href="docs/install.html">Installation guide</a></p>
     </div>
-    <ol class="steps">
-      <li><span class="n">1</span><div><p><strong>Clone your platform branch</strong> from piper-examples. The binary lands in <code>bin/</code>.</p>
-        <div class="cmdline"><code>git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git</code><button type="button" data-copy="git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git">Copy</button></div></div></li>
-      <li><span class="n">2</span><div><p><strong>Start the sample databases</strong> with Docker Compose.</p>
-        <div class="cmdline"><code>docker compose up -d</code><button type="button" data-copy="docker compose up -d">Copy</button></div></div></li>
-      <li><span class="n">3</span><div><p><strong>Inspect, then read the plan.</strong> Nothing writes to the target yet.</p>
-        <div class="cmdline"><code>bin/piper inspect &amp;&amp; bin/piper plan --target postgres</code><button type="button" data-copy="bin/piper inspect && bin/piper plan --target postgres">Copy</button></div></div></li>
-      <li><span class="n">4</span><div><p><strong>Execute when the warnings look right,</strong> then validate.</p>
-        <div class="cmdline"><code>bin/piper execute --yes &amp;&amp; bin/piper validate</code><button type="button" data-copy="bin/piper execute --yes && bin/piper validate">Copy</button></div></div></li>
-    </ol>
+    <div class="get-path">
+      <div class="get-path-head">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+        <h3>Playground</h3>
+      </div>
+      <p class="lede-sm">Or try the playground which includes sample databases and migration examples.</p>
+      <div class="plat-pick">
+        <label for="playground-platform">Choose your platform</label>
+        <select id="playground-platform">
+          <option value="darwin-arm64" selected>macOS · Apple Silicon</option>
+          <option value="darwin-amd64">macOS · Intel</option>
+          <option value="linux-amd64">Linux · x86_64</option>
+          <option value="linux-arm64">Linux · ARM64</option>
+          <option value="windows-amd64">Windows · x86_64</option>
+          <option value="windows-arm64">Windows · ARM64</option>
+        </select>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="n">1. Clone the playground</span>
+          <div class="cmdline"><code id="clone-cmd">git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git</code><button type="button" id="clone-copy" data-copy="git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git">Copy</button></div>
+        </li>
+        <li>
+          <span class="n">2. Start the sample databases</span>
+          <div class="cmdline"><code>docker compose up -d</code><button type="button" data-copy="docker compose up -d">Copy</button></div>
+        </li>
+        <li>
+          <span class="n">3. Inspect and review the migration plan</span>
+          <div class="cmdline"><code>bin/piper inspect</code><button type="button" data-copy="bin/piper inspect">Copy</button></div>
+        </li>
+        <li>
+          <span class="n">4. Execute and validate the migration</span>
+          <div class="cmdline"><code>bin/piper execute --yes</code><button type="button" data-copy="bin/piper execute --yes">Copy</button></div>
+        </li>
+      </ol>
+      <p class="path-links"><a href="https://github.com/PiperKitOrg/piper-examples">Playground repository</a></p>
+    </div>
   </div>
-  <p class="link-row"><a href="downloads/SHA256SUMS">Verify checksums</a><span aria-hidden="true">·</span><a href="https://github.com/PiperKitOrg/piper-examples">Playground repository</a><span aria-hidden="true">·</span><a href="docs/install.html">Installation guide</a></p>
   <div class="creator">
     <img src="https://avatars.githubusercontent.com/u/105650335?v=4&amp;s=160" width="72" height="72" alt="Adam" loading="lazy" decoding="async">
     <div>
@@ -584,6 +648,19 @@ footer{padding-block:40px 48px;color:var(--muted)}
     });
   });
 
+  /* playground platform → clone command */
+  var plat=document.getElementById('playground-platform');
+  var cloneCmd=document.getElementById('clone-cmd');
+  var cloneCopy=document.getElementById('clone-copy');
+  var REPO='https://github.com/PiperKitOrg/piper-examples.git';
+  function syncClone(){
+    if(!plat||!cloneCmd||!cloneCopy){return;}
+    var cmd='git clone --recurse-submodules -b '+plat.value+' '+REPO;
+    cloneCmd.textContent=cmd;
+    cloneCopy.setAttribute('data-copy',cmd);
+  }
+  if(plat){plat.addEventListener('change',syncClone);}
+
   /* rail: sections become a run log as you scroll (○ pending, • current, ✓ passed) */
   var links=[].slice.call(document.querySelectorAll('#rail a'));
   var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));});
@@ -616,21 +693,22 @@ footer{padding-block:40px 48px;color:var(--muted)}
       '<span class="lbl">Needs attention</span>','  <span class="w">⚠</span> Keep source data unchanged during migration','    <span class="d">Pause writes before starting and leave them paused until migration completes.</span>','',
       '<span class="lbl">Next</span>','  <span class="i">piper inspect</span>']},
     {title:'piper inspect',foot:['reads source','writes .piper/ snapshot'],cmd:'piper inspect',lines:[
-      '<span class="ttl">Piper inspect</span>','','  <span class="lbl">Run</span>       run_20261031T122133Z_572ulw','  <span class="lbl">Entities</span>  16','',
+      '<span class="ttl">Piper inspect</span>','','  <span class="lbl">Run</span>       run_20261031T122133Z_572ulw','  <span class="lbl">Source</span>    MySQL','  <span class="lbl">Target</span>    MongoDB','  <span class="lbl">Entities</span>  16','',
       '  <span class="o">✓</span> Found 16 entities.','','<span class="lbl">Next</span>','  <span class="i">piper plan</span>']},
-    {title:'piper plan',foot:['offline from snapshot','target not contacted'],cmd:'piper plan --target mongo',lines:[
-      '<span class="ttl">Piper plan</span>','','  <span class="lbl">Run</span>     run_20261031T122133Z_572ulw','  <span class="lbl">Target</span>  MongoDB','  <span class="lbl">Scope</span>   9 tables, 3 relationships','',
+    {title:'piper plan',foot:['offline from snapshot','target not contacted'],cmd:'piper plan',lines:[
+      '<span class="ttl">Piper plan</span>','','  <span class="lbl">Run</span>     run_20261031T122133Z_572ulw','  <span class="lbl">Source</span>  MySQL','  <span class="lbl">Target</span>  MongoDB','  <span class="lbl">Scope</span>   9 collections','',
       '<span class="lbl">Warnings</span>',
       '  <span class="w">⚠</span> Decimal values will lose precision as float','    <span class="d">film.rental_rate: Piper will store decimal values as float, which can lose precision.</span>',
-      '  <span class="w">⚠</span> Views will not be migrated','    <span class="d">3 views. Piper could not translate these view definitions for the destination.</span>',
-      '  <span class="w">⚠</span> Triggers will not be migrated','    <span class="d">2 triggers. Piper skips these triggers. The destination will not automatically perform the actions they define.</span>','',
+      '  <span class="w">⚠</span> Views will not be migrated','    <span class="d">3 views. Piper does not create views on this destination. The destination will not include them.</span>',
+      '  <span class="w">⚠</span> Triggers will not be migrated','    <span class="d">2 triggers. Piper skips these triggers. The destination will not automatically perform the actions they define.</span>',
+      '  <span class="w">⚠</span> 3 foreign key constraints will not be migrated','    <span class="d">Relationship fields and their values will be preserved, but MongoDB will not enforce referential integrity or cascading actions.</span>','',
       '<span class="lbl">Next</span>','  <span class="i">piper execute</span>']},
     {title:'piper execute',foot:['writes target','stop → piper resume (last completed batch)'],cmd:'piper execute --yes',lines:[
-      '<span class="ttl">Piper migration</span>','','  <span class="d">Keep source data unchanged until migration completes.</span>','',
+      '<span class="ttl">Piper migration</span>','','  <span class="lbl">Source</span>  MySQL','  <span class="lbl">Target</span>  MongoDB','','  <span class="d">Keep source data unchanged until migration completes.</span>','',
       '  <span class="o">✓</span> Schema','  <span class="i">•</span> Data','      actor             <span class="d">200 rows</span>','      film              <span class="d">1000 rows</span>',
       '@@progress-bar','@@finish-data','  <span class="o">✓</span> Relationships','  <span class="o">✓</span> Deferred relationships','',
       '  <span class="o">✓</span> Migration completed','','  <span class="d">16 entities · 47273 rows · 32 operations · 1.5s</span>','',
-      '<span class="ttl">Piper migration</span>','','  <span class="lbl">Run</span>            run_20261031T122133Z_572ulw','  <span class="lbl">Status</span>         Completed','  <span class="lbl">Rows migrated</span>  47273','  <span class="lbl">Duration</span>       1.5s','',
+      '<span class="ttl">Piper migration</span>','','  <span class="lbl">Run</span>            run_20261031T122133Z_572ulw','  <span class="lbl">Source</span>         MySQL','  <span class="lbl">Target</span>         MongoDB','  <span class="lbl">Status</span>         Completed','  <span class="lbl">Rows migrated</span>  47273','  <span class="lbl">Duration</span>       1.5s','',
       '  <span class="o">✓</span> Migration completed.','','<span class="lbl">Next</span>','  <span class="i">piper validate</span>']}
   ];
   var META='mysql → mongodb, sample run';
