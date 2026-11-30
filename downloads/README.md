@@ -10,6 +10,7 @@ Cross-compiled Piper binaries (CGO disabled). Pick the file that matches your OS
 | `piper-linux-arm64` | Linux ARM64 |
 | `piper-windows-amd64.exe` | Windows x86_64 |
 | `piper-windows-arm64.exe` | Windows ARM64 |
+| `piper-playground-darwin-arm64.zip` (and the other five platforms) | Playground plus `bin/piper` for that platform |
 | `SHA256SUMS` | Checksums for every file above |
 
 ## Run without a global install
@@ -29,6 +30,4 @@ Putting the binary on your PATH is optional. Rename it to `piper` / `piper.exe` 
 
 ## Playground
 
-For Compose + sample datasets + a pre-placed binary, clone a platform branch of
-[PiperKitOrg/piper-examples](https://github.com/PiperKitOrg/piper-examples)
-(for example `-b darwin-arm64`). See that repo’s README.
+`piper-playground-<os>-<arch>.zip` is the `lite` playground plus that platform's Piper binary at `bin/piper` (`bin/piper.exe` on Windows). Unzip it, run `docker compose up -d`, then from `runs/<direction>` use `../../bin/piper`.

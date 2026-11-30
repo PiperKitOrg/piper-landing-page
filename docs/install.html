@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Install · Piper Docs</title>
-<meta name="description" content="Download the Piper binary or clone the playground branch for your platform.">
+<meta name="description" content="Download the Piper binary or the playground zip.">
 <link rel="canonical" href="https://piperbyadam.vercel.app/docs/install.html">
 <meta property="og:title" content="Install · Piper Docs">
-<meta property="og:description" content="Download the Piper binary or clone the playground branch for your platform.">
+<meta property="og:description" content="Download the Piper binary or the playground zip.">
 <meta property="og:url" content="https://piperbyadam.vercel.app/docs/install.html">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://piperbyadam.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Install · Piper Docs">
-<meta name="twitter:description" content="Download the Piper binary or clone the playground branch for your platform.">
+<meta name="twitter:description" content="Download the Piper binary or the playground zip.">
 <meta name="twitter:image" content="https://piperbyadam.vercel.app/og.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48">
@@ -66,41 +66,39 @@
 <p class="docs-lede">Piper is one local binary per platform. You do not need a global install, an account, or a package manager.</p>
 
 <h2>Pick your platform</h2>
-<p>Download a binary from the <a href="../index.html#get">homepage download table</a>, or clone the playground branch for your OS from <a href="https://github.com/PiperKitOrg/piper-examples">PiperKitOrg/piper-examples</a>.</p>
+<p>Download a binary from the <a href="../index.html#get">homepage download table</a>, or a playground zip that already includes <code>bin/piper</code> for that platform.</p>
 <div class="docs-table-wrap">
 <table class="docs-table">
-  <thead><tr><th>Platform</th><th>Binary</th><th>Playground branch</th></tr></thead>
+  <thead><tr><th>Platform</th><th>Binary</th><th>Playground</th></tr></thead>
   <tbody>
-    <tr><td>macOS Apple Silicon</td><td><a href="../downloads/piper-darwin-arm64">piper-darwin-arm64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/darwin-arm64"><code>darwin-arm64</code></a></td></tr>
-    <tr><td>macOS Intel</td><td><a href="../downloads/piper-darwin-amd64">piper-darwin-amd64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/darwin-amd64"><code>darwin-amd64</code></a></td></tr>
-    <tr><td>Linux x86_64</td><td><a href="../downloads/piper-linux-amd64">piper-linux-amd64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/linux-amd64"><code>linux-amd64</code></a></td></tr>
-    <tr><td>Linux ARM64</td><td><a href="../downloads/piper-linux-arm64">piper-linux-arm64</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/linux-arm64"><code>linux-arm64</code></a></td></tr>
-    <tr><td>Windows x86_64</td><td><a href="../downloads/piper-windows-amd64.exe">piper-windows-amd64.exe</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/windows-amd64"><code>windows-amd64</code></a></td></tr>
-    <tr><td>Windows ARM64</td><td><a href="../downloads/piper-windows-arm64.exe">piper-windows-arm64.exe</a></td><td><a href="https://github.com/PiperKitOrg/piper-examples/tree/windows-arm64"><code>windows-arm64</code></a></td></tr>
+    <tr><td>macOS Apple Silicon</td><td><a href="../downloads/piper-darwin-arm64">piper-darwin-arm64</a></td><td><a href="../downloads/piper-playground-darwin-arm64.zip">zip</a></td></tr>
+    <tr><td>macOS Intel</td><td><a href="../downloads/piper-darwin-amd64">piper-darwin-amd64</a></td><td><a href="../downloads/piper-playground-darwin-amd64.zip">zip</a></td></tr>
+    <tr><td>Linux x86_64</td><td><a href="../downloads/piper-linux-amd64">piper-linux-amd64</a></td><td><a href="../downloads/piper-playground-linux-amd64.zip">zip</a></td></tr>
+    <tr><td>Linux ARM64</td><td><a href="../downloads/piper-linux-arm64">piper-linux-arm64</a></td><td><a href="../downloads/piper-playground-linux-arm64.zip">zip</a></td></tr>
+    <tr><td>Windows x86_64</td><td><a href="../downloads/piper-windows-amd64.exe">piper-windows-amd64.exe</a></td><td><a href="../downloads/piper-playground-windows-amd64.zip">zip</a></td></tr>
+    <tr><td>Windows ARM64</td><td><a href="../downloads/piper-windows-arm64.exe">piper-windows-arm64.exe</a></td><td><a href="../downloads/piper-playground-windows-arm64.zip">zip</a></td></tr>
   </tbody>
 </table>
 </div>
 <p>Checksums: <a href="../downloads/SHA256SUMS">downloads/SHA256SUMS</a>.</p>
 
-<h2>Playground (recommended for a first try)</h2>
-<p>Each platform branch of <a href="https://github.com/PiperKitOrg/piper-examples">piper-examples</a> already has the matching binary in <code>bin/</code>. <code>--recurse-submodules</code> pulls the sample datasets. Follow the repo <code>README.md</code> after cloning.</p>
+<h2>Playground</h2>
+<p>Unzip the playground for your platform. It contains Docker Compose, a small shop on MySQL, Postgres, and MongoDB, six direction folders, and Piper in <code>bin/</code>. On Windows the binary is <code>bin/piper.exe</code>.</p>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>macOS Apple Silicon</span><button type="button" data-copy="git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git
-cd piper-examples
-bin/piper version
-docker compose up -d">Copy</button></div>
-  <pre><code>git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git
-cd piper-examples
-bin/piper version
-docker compose up -d</code></pre>
-</div>
-<div class="docs-code">
-  <div class="docs-code-bar"><span>Windows</span><button type="button" data-copy="git clone --recurse-submodules -b windows-amd64 https://github.com/PiperKitOrg/piper-examples.git
-cd piper-examples
-bin\piper.exe version">Copy</button></div>
-  <pre><code>git clone --recurse-submodules -b windows-amd64 https://github.com/PiperKitOrg/piper-examples.git
-cd piper-examples
-bin\piper.exe version</code></pre>
+  <div class="docs-code-bar"><span>macOS Apple Silicon</span><button type="button" data-copy="unzip piper-playground-darwin-arm64.zip
+cd piper-playground
+docker compose up -d
+cd runs/mysql-to-postgres
+../../bin/piper inspect
+../../bin/piper plan
+../../bin/piper execute">Copy</button></div>
+  <pre><code>unzip piper-playground-darwin-arm64.zip
+cd piper-playground
+docker compose up -d
+cd runs/mysql-to-postgres
+../../bin/piper inspect
+../../bin/piper plan
+../../bin/piper execute</code></pre>
 </div>
 
 <h2>Binary alone</h2>

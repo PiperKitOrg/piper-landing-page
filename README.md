@@ -20,9 +20,10 @@ Six platform binaries in `downloads/`:
 
 Checksums: `downloads/SHA256SUMS`.
 
-Playground kits are **not** zip files on this site. Users clone a platform branch of
+Playground zips: `downloads/piper-playground-<os>-<arch>.zip`, built from the `lite` branch of
 [PiperKitOrg/piper-examples](https://github.com/PiperKitOrg/piper-examples)
-(`darwin-arm64`, `darwin-amd64`, `linux-amd64`, `linux-arm64`, `windows-amd64`, `windows-arm64`).
+with that platform's binary copied to `bin/piper` (`bin/piper.exe` on Windows).
+Heavy datasets stay on `main` and the platform branches.
 
 ## Refresh binaries from piper-go
 

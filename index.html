@@ -76,7 +76,7 @@ code{font-family:var(--mono);font-size:.88em}
 .cta{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .facts{margin:20px 0 0;font:400 .8rem var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 20px}
 .facts span::before{content:"✓ ";color:var(--glass)}
-.intro a,.note-local a,.strict a{color:var(--acc);text-underline-offset:3px;text-decoration-color:var(--line)}
+.intro a,.strict a{color:var(--acc);text-underline-offset:3px;text-decoration-color:var(--line)}
 @media(max-width:820px){.nav .l{display:none}}
 
 /* terminal */
@@ -212,29 +212,24 @@ table.mx{border-collapse:collapse;width:100%;min-width:420px;font:400 .82rem var
 .get-path-head svg{flex:none;color:var(--acc)}
 .get-path-head h3{font-size:1.25rem;font-weight:700;letter-spacing:-.02em}
 .get-path > .lede-sm{color:var(--muted);font-size:.95rem;line-height:1.5;max-width:34em;margin-bottom:18px}
-.plats{border:1px solid var(--line);border-radius:4px;overflow-x:auto}
-.plats table{width:100%;min-width:280px;border-collapse:collapse;font:400 .85rem var(--mono)}
-.plats th,.plats td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
-.plats th{background:var(--bg2);font-weight:500;color:var(--muted);font-size:.75rem}
-.plats tr:last-child td{border-bottom:0}
-.plats a{color:var(--acc);text-underline-offset:3px}
-.os{font:600 .95rem var(--body)}.meta{color:var(--muted);font-size:.8rem}
-.note-local{margin-top:16px;padding:14px 16px;border-radius:4px;background:var(--bg2);color:var(--muted);font-size:.92rem;line-height:1.45}
-.path-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.95rem}
+.path-links{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem}
 .path-links a{color:var(--acc);text-underline-offset:3px}
 .path-links span{color:var(--muted)}
-.plat-pick{margin:4px 0 18px}
-.plat-pick label{display:block;font:500 .82rem var(--mono);color:var(--muted);margin-bottom:8px}
-.plat-pick select{width:100%;appearance:none;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234A6670' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--fg);font:500 .95rem var(--body)}
+.play-checks{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.play-checks li{display:flex;align-items:flex-start;gap:10px;color:var(--fg);font-size:.95rem;line-height:1.4}
+.play-checks li::before{content:"✓";flex:none;color:var(--acc);font:700 .9rem var(--mono);line-height:1.4}
+.plat-pick{margin:0 0 16px}
+.plat-pick label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:8px}
+.plat-pick select{width:100%;appearance:none;padding:12px 40px 12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%234A6670' d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--fg);font:500 .95rem var(--body)}
 .plat-pick select:focus{outline:2px solid var(--acc);outline-offset:2px}
-.steps{margin:0;padding:0;list-style:none}
-.steps li{padding:0 0 18px}
-.steps li:last-child{padding-bottom:0}
-.steps .n{display:block;font:700 .95rem var(--body);color:var(--fg);margin-bottom:8px}
-.cmdline{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--tbg);color:var(--tfg);border:1px solid var(--tline);border-radius:6px;font:400 .82rem var(--mono);min-width:0}
-.cmdline code{flex:1;overflow-x:auto;white-space:nowrap;min-width:0;scrollbar-width:none}
-.cmdline button{flex:none;background:transparent;border:1px solid var(--tline);color:var(--tdim);border-radius:3px;font:500 .72rem var(--mono);padding:4px 8px;cursor:pointer}
-.cmdline button:hover{color:var(--tfg)}
+.play-dl{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px 18px;border:0;border-radius:10px;background:var(--acc);color:var(--porcelain);text-decoration:none;text-align:center;box-sizing:border-box}
+.play-dl:hover{filter:brightness(1.06)}
+.play-dl svg{flex:none}
+.play-dl-copy{display:grid;gap:2px;justify-items:start;text-align:left}
+.play-dl-label{font:600 1rem var(--body);line-height:1.2}
+.play-dl-file{font:400 .78rem var(--mono);opacity:.85;line-height:1.2}
+.play-note{display:flex;align-items:flex-start;gap:8px;margin-top:14px;color:var(--muted);font-size:.88rem;line-height:1.45}
+.play-note svg{flex:none;margin-top:2px;opacity:.85}
 @media(max-width:800px){.get-paths{grid-template-columns:minmax(0,1fr);gap:36px}}
 
 /* closing */
@@ -530,36 +525,56 @@ footer{padding-block:40px 48px;color:var(--muted)}
 <section class="step" id="get">
   <span class="step-tag">get piper</span>
   <h2>Get started with Piper.</h2>
-  <p class="intro">Download the standalone binary for your own databases, or clone the playground with sample databases and migration examples included.</p>
+  <p class="intro">Download the binary for your own databases, or unzip the playground and try all six directions on a small shop.</p>
   <div class="get-paths">
     <div class="get-path" id="download">
       <div class="get-path-head">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
         <h3>Standalone binary</h3>
       </div>
-      <p class="lede-sm">Start with a preconfigured workspace that includes Piper, sample databases, and migration examples.</p>
-      <div class="plats">
-        <table>
-          <thead><tr><th scope="col">Platform</th><th scope="col">Download</th></tr></thead>
-          <tbody>
-            <tr><td><span class="os">macOS</span><br><span class="meta">Apple Silicon · arm64</span></td><td><a href="downloads/piper-darwin-arm64" download>darwin-arm64</a></td></tr>
-            <tr><td><span class="os">macOS</span><br><span class="meta">Intel · amd64</span></td><td><a href="downloads/piper-darwin-amd64" download>darwin-amd64</a></td></tr>
-            <tr><td><span class="os">Linux</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-linux-amd64" download>linux-amd64</a></td></tr>
-            <tr><td><span class="os">Linux</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-linux-arm64" download>linux-arm64</a></td></tr>
-            <tr><td><span class="os">Windows</span><br><span class="meta">x86_64 · amd64</span></td><td><a href="downloads/piper-windows-amd64.exe" download>windows-amd64.exe</a></td></tr>
-            <tr><td><span class="os">Windows</span><br><span class="meta">ARM64</span></td><td><a href="downloads/piper-windows-arm64.exe" download>windows-arm64.exe</a></td></tr>
-          </tbody>
-        </table>
+      <p class="lede-sm">One file for your OS. Drop it next to the databases you already run.</p>
+      <ul class="play-checks">
+        <li>Single binary, no installer</li>
+        <li>No account or telemetry</li>
+        <li>No daemon or background service</li>
+        <li>Works with your own databases</li>
+      </ul>
+      <div class="plat-pick">
+        <label for="binary-platform">Choose your platform</label>
+        <select id="binary-platform">
+          <option value="darwin-arm64" selected>macOS · Apple Silicon</option>
+          <option value="darwin-amd64">macOS · Intel</option>
+          <option value="linux-amd64">Linux · x86_64</option>
+          <option value="linux-arm64">Linux · ARM64</option>
+          <option value="windows-amd64">Windows · x86_64</option>
+          <option value="windows-arm64">Windows · ARM64</option>
+        </select>
       </div>
-      <p class="note-local">No installation required. Place the binary anywhere and run it.</p>
-      <p class="path-links"><a href="downloads/SHA256SUMS">Verify checksums</a><span aria-hidden="true">·</span><a href="docs/install.html">Installation guide</a></p>
+      <a class="play-dl" id="binary-download" href="downloads/piper-darwin-arm64" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+        <span class="play-dl-copy">
+          <span class="play-dl-label">Download Piper</span>
+          <span class="play-dl-file" id="binary-download-name">piper-darwin-arm64</span>
+        </span>
+      </a>
+      <p class="play-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span>No installation required. Place the binary anywhere and run it.</span>
+      </p>
+      <p class="path-links"><a href="downloads/SHA256SUMS">Verify checksums</a></p>
     </div>
     <div class="get-path">
       <div class="get-path-head">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M3 12l9 4.5L21 12"/><path d="M3 16.5 12 21l9-4.5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v4.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V5"/><path d="M5 9.5V14c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V9.5"/><path d="M5 14v4.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V14"/></svg>
         <h3>Playground</h3>
       </div>
-      <p class="lede-sm">Or try the playground which includes sample databases and migration examples.</p>
+      <p class="lede-sm">A preconfigured Docker environment for trying Piper without using your own databases.</p>
+      <ul class="play-checks">
+        <li>MySQL, PostgreSQL, and MongoDB</li>
+        <li>All six migration directions</li>
+        <li>Preloaded sample data</li>
+        <li>Piper binary included</li>
+      </ul>
       <div class="plat-pick">
         <label for="playground-platform">Choose your platform</label>
         <select id="playground-platform">
@@ -571,25 +586,17 @@ footer{padding-block:40px 48px;color:var(--muted)}
           <option value="windows-arm64">Windows · ARM64</option>
         </select>
       </div>
-      <ol class="steps">
-        <li>
-          <span class="n">1. Clone the playground</span>
-          <div class="cmdline"><code id="clone-cmd">git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git</code><button type="button" id="clone-copy" data-copy="git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git">Copy</button></div>
-        </li>
-        <li>
-          <span class="n">2. Start the sample databases</span>
-          <div class="cmdline"><code>docker compose up -d</code><button type="button" data-copy="docker compose up -d">Copy</button></div>
-        </li>
-        <li>
-          <span class="n">3. Inspect and review the migration plan</span>
-          <div class="cmdline"><code>bin/piper inspect</code><button type="button" data-copy="bin/piper inspect">Copy</button></div>
-        </li>
-        <li>
-          <span class="n">4. Execute and validate the migration</span>
-          <div class="cmdline"><code>bin/piper execute --yes</code><button type="button" data-copy="bin/piper execute --yes">Copy</button></div>
-        </li>
-      </ol>
-      <p class="path-links"><a href="https://github.com/PiperKitOrg/piper-examples">Playground repository</a></p>
+      <a class="play-dl" id="playground-zip" href="downloads/piper-playground-darwin-arm64.zip" download>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M5 19h14"/></svg>
+        <span class="play-dl-copy">
+          <span class="play-dl-label">Download playground</span>
+          <span class="play-dl-file" id="playground-zip-name">piper-playground-darwin-arm64.zip</span>
+        </span>
+      </a>
+      <p class="play-note">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        <span>Requires Docker and Docker Compose. Follow the included README to get started.</span>
+      </p>
     </div>
   </div>
   <div class="creator">
@@ -648,18 +655,26 @@ footer{padding-block:40px 48px;color:var(--muted)}
     });
   });
 
-  /* playground platform → clone command */
-  var plat=document.getElementById('playground-platform');
-  var cloneCmd=document.getElementById('clone-cmd');
-  var cloneCopy=document.getElementById('clone-copy');
-  var REPO='https://github.com/PiperKitOrg/piper-examples.git';
-  function syncClone(){
-    if(!plat||!cloneCmd||!cloneCopy){return;}
-    var cmd='git clone --recurse-submodules -b '+plat.value+' '+REPO;
-    cloneCmd.textContent=cmd;
-    cloneCopy.setAttribute('data-copy',cmd);
+  /* platform pickers → download buttons */
+  function wireDownload(selectId,linkId,nameId,fileFor){
+    var select=document.getElementById(selectId);
+    var link=document.getElementById(linkId);
+    var nameEl=document.getElementById(nameId);
+    function sync(){
+      if(!select||!link||!nameEl){return;}
+      var name=fileFor(select.value);
+      link.setAttribute('href','downloads/'+name);
+      link.setAttribute('download',name);
+      nameEl.textContent=name;
+    }
+    if(select){select.addEventListener('change',sync);}
   }
-  if(plat){plat.addEventListener('change',syncClone);}
+  wireDownload('binary-platform','binary-download','binary-download-name',function(plat){
+    return plat.indexOf('windows-')===0?'piper-'+plat+'.exe':'piper-'+plat;
+  });
+  wireDownload('playground-platform','playground-zip','playground-zip-name',function(plat){
+    return 'piper-playground-'+plat+'.zip';
+  });
 
   /* rail: sections become a run log as you scroll (○ pending, • current, ✓ passed) */
   var links=[].slice.call(document.querySelectorAll('#rail a'));

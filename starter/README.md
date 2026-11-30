@@ -1,15 +1,7 @@
 # Starter kits (retired)
 
-Starter zips are no longer shipped from this site.
+The site ships one playground zip per platform:
 
-For a first try, clone the platform branch of the public playground:
+`downloads/piper-playground-<os>-<arch>.zip`
 
-https://github.com/PiperKitOrg/piper-examples
-
-Example (macOS Apple Silicon):
-
-```bash
-git clone --recurse-submodules -b darwin-arm64 https://github.com/PiperKitOrg/piper-examples.git
-```
-
-Each OS/CPU has its own branch (`darwin-arm64`, `darwin-amd64`, `linux-amd64`, `linux-arm64`, `windows-amd64`, `windows-arm64`) with that platform’s Piper binary already in `bin/`. Sample datasets come in as git submodules.
+Each zip is the `lite` playground plus that platform's Piper binary in `bin/`.
