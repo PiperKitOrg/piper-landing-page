@@ -30,4 +30,13 @@ Putting the binary on your PATH is optional. Rename it to `piper` / `piper.exe` 
 
 ## Playground
 
-`piper-playground-<os>-<arch>.zip` is the `lite` playground plus that platform's Piper binary at `bin/piper` (`bin/piper.exe` on Windows). Unzip it, run `docker compose up -d`, then from `runs/<direction>` use `../../bin/piper`.
+`piper-playground-<os>-<arch>.zip` is the `lite` playground plus that platform's Piper binary at `bin/piper` (`bin/piper.exe` on Windows). Unzip it, then once from the playground root:
+
+```bash
+chmod +x seed.sh reset-target.sh
+# macOS if Gatekeeper quarantines the binary:
+xattr -d com.apple.quarantine bin/piper
+chmod +x bin/piper   # Linux/macOS if Permission denied
+```
+
+Then `docker compose up -d`, and from `runs/<direction>` use `../../bin/piper`.

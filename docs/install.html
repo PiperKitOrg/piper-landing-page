@@ -84,9 +84,42 @@
 
 <h2>Playground</h2>
 <p>Unzip the playground for your platform. It contains Docker Compose, a small shop on MySQL, Postgres, and MongoDB, six direction folders, and Piper in <code>bin/</code>. On Windows the binary is <code>bin/piper.exe</code>.</p>
+
+<h3>First-time permissions</h3>
+<p>Downloads often land without execute bits, and macOS may quarantine the binary. Do this once from the playground root before you start.</p>
+<p><strong>Shell scripts</strong> (<code>seed.sh</code>, <code>reset-target.sh</code>) — macOS / Linux:</p>
+<div class="docs-code">
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="chmod +x seed.sh reset-target.sh">Copy</button></div>
+  <pre><code>chmod +x seed.sh reset-target.sh</code></pre>
+</div>
+<p>If you see <code>permission denied: ./reset-target.sh</code>, that’s the fix. On Windows, run them with Git Bash or WSL the same way, or call <code>sh seed.sh …</code> / <code>sh reset-target.sh …</code>.</p>
+<p><strong>Piper binary</strong></p>
+<ul>
+  <li><strong>macOS</strong> — if Gatekeeper blocks it (“cannot be opened because it is from an unidentified developer” / quarantine):
+    <div class="docs-code">
+      <div class="docs-code-bar"><span>command</span><button type="button" data-copy="xattr -d com.apple.quarantine bin/piper
+chmod +x bin/piper">Copy</button></div>
+      <pre><code>xattr -d com.apple.quarantine bin/piper
+chmod +x bin/piper   # only if needed</code></pre>
+    </div>
+  </li>
+  <li><strong>Linux</strong> — usually fine; if <code>Permission denied</code>:
+    <div class="docs-code">
+      <div class="docs-code-bar"><span>command</span><button type="button" data-copy="chmod +x bin/piper">Copy</button></div>
+      <pre><code>chmod +x bin/piper</code></pre>
+    </div>
+  </li>
+  <li><strong>Windows</strong> — use <code>bin\piper.exe</code>. If SmartScreen or Defender asks, confirm you want to run it.</li>
+</ul>
+<p>Quick sanity check from the playground root: <code>bin/piper --help</code> (Windows: <code>bin\piper.exe --help</code>).</p>
+
+<p>Then start Compose and run a direction:</p>
 <div class="docs-code">
   <div class="docs-code-bar"><span>macOS Apple Silicon</span><button type="button" data-copy="unzip piper-playground-darwin-arm64.zip
 cd piper-playground
+chmod +x seed.sh reset-target.sh
+xattr -d com.apple.quarantine bin/piper 2>/dev/null || true
+chmod +x bin/piper
 docker compose up -d
 cd runs/mysql-to-postgres
 ../../bin/piper inspect
@@ -94,6 +127,9 @@ cd runs/mysql-to-postgres
 ../../bin/piper execute">Copy</button></div>
   <pre><code>unzip piper-playground-darwin-arm64.zip
 cd piper-playground
+chmod +x seed.sh reset-target.sh
+xattr -d com.apple.quarantine bin/piper 2>/dev/null || true
+chmod +x bin/piper
 docker compose up -d
 cd runs/mysql-to-postgres
 ../../bin/piper inspect
