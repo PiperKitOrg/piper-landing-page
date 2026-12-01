@@ -78,12 +78,17 @@ piper inspect --sample-full</code></pre>
 
 <h2>Inferred relationships (Mongo → SQL)</h2>
 <p>Mongo sources do not declare foreign keys. Piper may guess from field names such as <code>*_id</code> or <code>*Id</code>.</p>
-<p>Guesses stay blocked on the plan until you confirm:</p>
+<p><code>piper plan</code> lists every unconfirmed guess by name and endpoint. Use the name Piper prints:</p>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --confirm-relationship orders_customer_id">Copy</button></div>
-  <pre><code>piper plan --confirm-relationship orders_customer_id</code></pre>
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --confirm-relationship piper_rel_orders_customer_id_customers_id">Copy</button></div>
+  <pre><code>piper plan --confirm-relationship piper_rel_orders_customer_id_customers_id</code></pre>
 </div>
-<p>Confirming does not invent missing parents. If orphans exist at execute time, Piper skips that constraint, leaves rows unchanged, and prints why.</p>
+<p>Or confirm every inferred relationship in the plan:</p>
+<div class="docs-code">
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --confirm-all-relationships">Copy</button></div>
+  <pre><code>piper plan --confirm-all-relationships</code></pre>
+</div>
+<p>Confirming does not invent missing parents and does not change either database by itself. If orphans exist at execute time, Piper skips that constraint, leaves rows unchanged, and prints why. Incompatible types and other safety blocks still apply after confirmation.</p>
 
 <h2>Foreign keys into MongoDB</h2>
 <p>When MongoDB is the target, relationship fields and their values are preserved, but MongoDB will not enforce referential integrity or cascading actions. Plan warns that foreign key constraints will not be migrated.</p>
