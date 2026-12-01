@@ -111,7 +111,7 @@
 <p>Run <code>inspect</code> then <code>plan</code> before execute. Piper does not invent a schema.</p>
 
 <h3>Plan blocked on relationships</h3>
-<p>Confirm inferred Mongo relationships with the names <code>piper plan</code> prints (<code>--confirm-relationship</code> or <code>--confirm-all-relationships</code>), or adjust cycle mode for FK cycles.</p>
+<p>Confirm inferred Mongo relationships with the endpoints <code>piper plan</code> prints, for example <code>"orders.customer_id → customers._id"</code> (<code>--confirm-relationship</code> or <code>--confirm-all-relationships</code>), or adjust cycle mode for FK cycles.</p>
 
 <h3>Validation failed (exit 5)</h3>
 <p>Read the validation report. Validate does not repair data — fix the cause, then re-run validate.</p>

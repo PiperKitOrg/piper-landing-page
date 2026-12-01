@@ -94,7 +94,7 @@
 <ul>
   <li>SQL→SQL: foreign keys are transformed; actions are preserved when safe</li>
   <li>Toward MongoDB: values only; not enforced</li>
-  <li>Mongo→SQL guesses: blocked until <code>--confirm-relationship</code> or <code>--confirm-all-relationships</code>; orphans cause a skip, not a rewrite</li>
+  <li>Mongo→SQL guesses: blocked until <code>--confirm-relationship</code> (endpoint or name) or <code>--confirm-all-relationships</code>; orphans cause a skip, not a rewrite</li>
   <li>FK cycles: default <code>--cycle-mode strict</code> fails the plan; use <code>defer_constraints</code> or <code>manual_break</code></li>
 </ul>
 

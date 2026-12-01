@@ -481,6 +481,8 @@ footer{padding-block:40px 48px;color:var(--muted)}
 <pre><span class="ttl">Piper validation</span>
 
   <span class="lbl">Run</span>     run_20261031T122133Z_572ulw
+  <span class="lbl">Source</span>  PostgreSQL
+  <span class="lbl">Target</span>  MySQL
   <span class="lbl">Result</span>  PASSED
 
 <span class="lbl">Checks</span>
@@ -722,7 +724,7 @@ footer{padding-block:40px 48px;color:var(--muted)}
       '  <span class="w">⚠</span> Decimal values may lose precision as float','    <span class="d">film.rental_rate</span>','    <span class="d">Some decimal values may lose precision.</span>',
       '  <span class="w">⚠</span> Views will not be migrated','    <span class="d">3 views</span>','    <span class="d">These views are not created on this destination.</span>',
       '  <span class="w">⚠</span> Triggers will not be migrated','    <span class="d">2 triggers</span>','    <span class="d">The destination will not automatically perform the actions they define.</span>',
-      '  <span class="w">⚠</span> 3 foreign key constraints will not be migrated','    <span class="d">3 foreign key constraints</span>','    <span class="d">Relationship values are copied, but MongoDB will not enforce referential integrity or cascading actions.</span>','',
+      '  <span class="w">⚠</span> 3 foreign key constraints will not be migrated','    <span class="d">fk_film_language</span>','    <span class="d">fk_film_actor_film</span>','    <span class="d">fk_rental_inventory</span>','    <span class="d">Relationship values are copied, but MongoDB will not enforce referential integrity or cascading actions.</span>','',
       '<span class="lbl">Next</span>','  <span class="i">piper execute</span>']},
     {title:'piper execute',foot:['writes target','stop → piper resume (last completed batch)'],cmd:'piper execute --yes',lines:[
       '<span class="ttl">Piper migration</span>','','  <span class="lbl">Source</span>  MySQL','  <span class="lbl">Target</span>  MongoDB','','  <span class="d">Keep source data unchanged until migration completes.</span>','',

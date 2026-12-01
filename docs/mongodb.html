@@ -78,10 +78,10 @@ piper inspect --sample-full</code></pre>
 
 <h2>Inferred relationships (Mongo → SQL)</h2>
 <p>Mongo sources do not declare foreign keys. Piper may guess from field names such as <code>*_id</code> or <code>*Id</code>.</p>
-<p><code>piper plan</code> lists every unconfirmed guess by name and endpoint. Use the name Piper prints:</p>
+<p><code>piper plan</code> lists every unconfirmed guess by endpoint. Confirm one with its <code>from.field → to.field</code> selector, or with its stable <code>piper_rel_…</code> name. If a selector matches more than one relationship, Piper lists the matching names and asks you to use one:</p>
 <div class="docs-code">
-  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --confirm-relationship piper_rel_orders_customer_id_customers_id">Copy</button></div>
-  <pre><code>piper plan --confirm-relationship piper_rel_orders_customer_id_customers_id</code></pre>
+  <div class="docs-code-bar"><span>command</span><button type="button" data-copy="piper plan --confirm-relationship &quot;orders.customer_id → customers._id&quot;">Copy</button></div>
+  <pre><code>piper plan --confirm-relationship "orders.customer_id → customers._id"</code></pre>
 </div>
 <p>Or confirm every inferred relationship in the plan:</p>
 <div class="docs-code">
@@ -94,7 +94,7 @@ piper inspect --sample-full</code></pre>
 <p>When MongoDB is the target, relationship fields and their values are preserved, but MongoDB will not enforce referential integrity or cascading actions. Plan warns that foreign key constraints will not be migrated.</p>
 
 <h2>Nested documents toward SQL</h2>
-<p>Nested documents and array elements are stored as JSON on the SQL side by default. Plan warnings call this out when it applies.</p>
+<p>Nested documents and array elements are stored as JSON on the SQL side by default. Plan warns only when a collection has nested documents or arrays, and lists those fields.</p>
 
 <h2>Other Mongo limits</h2>
 <ul>
