@@ -155,9 +155,9 @@ Piper inspect
   Run       run_01J…
   Source    PostgreSQL
   Target    MySQL
-  Entities  2
+  Tables    2
 
-  ✓ Found 2 entities.
+  ✓ Found 2 tables.
 
 Next
   piper plan</pre>
@@ -207,7 +207,7 @@ Next
   <div class="docs-code-bar"><span>command</span><button type="button" data-copy="./piper validate">Copy</button></div>
   <pre><code>./piper validate</code></pre>
 </div>
-<p>Validate re-checks row counts, planned foreign keys, and a few fallback cases. It does not trust the green execute checklist alone. Exit code <strong>5</strong> means a check failed.</p>
+<p>Validate re-checks row counts, SQL foreign-key definitions, and preserved CHECK expressions. It does not scan every numeric or JSON value, and it does not treat a green execute as proof. Exit code <strong>5</strong> means a check failed.</p>
 
 <h2>If something stops halfway</h2>
 <ol>

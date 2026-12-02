@@ -92,10 +92,11 @@
 
 <h2>Relationships and foreign keys</h2>
 <ul>
-  <li>SQL→SQL: foreign keys are transformed; actions are preserved when safe</li>
+  <li>SQL→SQL: single-column and declared composite foreign keys are created when the destination can enforce them</li>
   <li>Toward MongoDB: values only; not enforced</li>
-  <li>Mongo→SQL guesses: blocked until <code>--confirm-relationship</code> (endpoint or name) or <code>--confirm-all-relationships</code>; orphans cause a skip, not a rewrite</li>
-  <li>FK cycles: default <code>--cycle-mode strict</code> fails the plan; use <code>defer_constraints</code> or <code>manual_break</code></li>
+  <li>Mongo→SQL guesses: blocked until <code>--confirm-relationship</code> (endpoint) or <code>--confirm-all-relationships</code>. Confirmation does not skip type or orphan checks. Composite keys are not inferred from MongoDB</li>
+  <li>FK cycles: default <code>--cycle-mode strict</code> fails the plan. <code>defer_constraints</code> schedules those keys after data and prints them as notes</li>
+  <li>Mixed BSON int and float on one field plan as a native numeric type when that type can hold both, not as JSON</li>
 </ul>
 
 <h2>Objects Piper often skips</h2>
@@ -117,7 +118,9 @@
 
 <h2>Safety and limitations</h2>
 <ul>
-  <li>Static source required — no live sync, no snapshot-isolation claim</li>
+  <li>Static source required — no live sync, no claim that every source change is detected</li>
+  <li>Recovery is at least once. Exactly once is not a checkpoint property</li>
+  <li>Validate compares counts, SQL foreign-key definitions, orphans, and CHECK text it can parse. A constraint that exists but uses a function outside that grammar is reported as present, not as a verified expression</li>
   <li>New runs expect empty planned target tables</li>
   <li>Completed batches stay on resume; Piper does not undo them</li>
   <li>DDL is not crash-atomic</li>

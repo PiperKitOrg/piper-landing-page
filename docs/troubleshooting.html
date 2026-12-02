@@ -102,7 +102,7 @@
 <p>Empty the planned tables, or pass <code>--recovery continue</code> / <code>--allow-existing-target</code> knowing the new run starts from cursor zero with no inherited checkpoints.</p>
 
 <h3>Incomplete migration detected</h3>
-<p>Prefer <code>piper resume</code> or <code>piper execute --recovery resume</code> / <code>--resume-run &lt;id&gt;</code>. Do not invent progress by starting a fresh inspect unless you mean to.</p>
+<p>Prefer <code>piper resume --run-id &lt;id&gt;</code> or <code>piper execute --recovery resume --resume-run &lt;id&gt;</code>. When several incomplete runs match, use the id Piper prints. Do not invent progress by starting a fresh inspect unless you mean to.</p>
 
 <h3>piper.lock held</h3>
 <p>Another execute or resume still holds the lock (<code>piper.lock held by pid N</code>). Wait for it to finish, or investigate that process.</p>

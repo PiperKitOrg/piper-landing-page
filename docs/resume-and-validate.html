@@ -74,8 +74,8 @@
 <ul>
   <li>There is no <code>piper pause</code> command</li>
   <li>If the process stops, the run may still look <code>running</code>; the next resume reclaims it under <code>piper.lock</code></li>
-  <li>Cancellation via <code>--timeout</code> is recorded as paused</li>
-  <li>Resume is safe to retry under the default upsert <code>merge</code></li>
+  <li>A deadline stop is a retryable pause when Piper records the run as paused. A deterministic data error stays failed and names the next command</li>
+  <li>Resume under default <code>merge</code> updates rows that share a compatible primary key. It is at least once, not exactly once</li>
   <li>With <code>--upsert fail</code>, a crash after apply and before checkpoint can surface duplicates</li>
 </ul>
 <div class="docs-warn">
@@ -86,7 +86,7 @@
 <h2>Incomplete run vs a new inspect</h2>
 <p>Each <code>piper inspect</code> creates a new run id. If an incomplete run already exists for the same endpoints and plan fingerprint, plan warns and execute refuses a new copy unless you pass:</p>
 <ul>
-  <li><code>--recovery resume</code> or <code>--resume-run &lt;id&gt;</code> — continue the original run</li>
+  <li><code>--recovery resume --resume-run &lt;id&gt;</code> — continue that run. When more than one incomplete run matches, Piper lists each id and does not choose one.</li>
   <li><code>--recovery fresh</code> — empty target, new run</li>
   <li><code>--recovery continue</code> / <code>--allow-existing-target</code> — new run with no inherited checkpoints</li>
 </ul>
@@ -112,9 +112,10 @@ piper runs</code></pre>
   <li>Row-count parity for migrated entities</li>
   <li>Orphans for foreign keys the plan intended to create</li>
   <li>Recorded non-finite float coercions from <code>loss-report.json</code></li>
-  <li>Warnings for JSON-as-text and precision-loss strategies</li>
+  <li>Planned numeric and JSON type compatibility (individual values are not scanned)</li>
+  <li>Preserved CHECK expressions the plan compared</li>
 </ul>
-<p>Validate does not repair rows, recreate skipped objects, or prove every semantic difference. Exit <strong>5</strong> means a check failed.</p>
+<p>Validate does not repair rows, recreate skipped objects, or prove every value matches. MongoDB relationship checks are not enforced foreign keys. Exit <strong>5</strong> means a check failed.</p>
 
 <h2>Doctor and explain</h2>
 <div class="docs-code">

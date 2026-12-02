@@ -74,7 +74,7 @@
 <p>Piper connects to the source, reads tables (or samples Mongo collections), and stores a schema snapshot as <code>ir.json</code> under <code>.piper/runs/&lt;run-id&gt;/</code>.</p>
 <ul>
   <li>Each inspect mints a new run id by default</li>
-  <li>MongoDB samples 1000 documents unless you pass <code>--sample-full</code></li>
+  <li>MongoDB reads top-level fields from the whole collection. Nested fields use a sample (1,000 documents by default). <code>--sample-full</code> reads every document. It is optional.</li>
   <li>Inspect does not write to the target</li>
 </ul>
 
@@ -97,7 +97,7 @@
   </tbody>
 </table>
 </div>
-<p>Warnings alone leave exit code 0. Blockers stop planning until you change flags or confirm relationships.</p>
+<p>Exit code 0 means planning finished. A blocked plan (unconfirmed inferred relationships) still exits 0; read the plan status before execute. Exit code 4 is a planning error. <code>--strict-mode</code> turns unsupported fallbacks into that error. Confirmation does not skip type or orphan checks. Successfully deferred foreign keys are notes, not blocked operations.</p>
 
 <h2>Execute</h2>
 <div class="docs-code">
@@ -117,7 +117,7 @@
 
 <div class="docs-warn">
   <p><strong>Safety</strong></p>
-  <p>Keep the source unchanged during execute. Piper does not synchronize ongoing changes or guarantee a consistent snapshot. A new run expects empty planned tables on the target.</p>
+  <p>Keep the source unchanged during execute and resume. Piper does not detect every source change and does not claim exactly-once delivery. Local checkpoints can replay a batch; target-transactional checkpoints on PostgreSQL and MySQL commit the cursor with the batch. <code>piper.lock</code> covers one workspace only. Merge and overwrite require compatible primary keys; when a primary-key conversion can collapse distinct identities, use <code>--upsert fail</code>. <code>--yes</code> does not override that.</p>
 </div>
 
 <h2>Generated files</h2>

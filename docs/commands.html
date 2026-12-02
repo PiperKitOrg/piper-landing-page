@@ -118,7 +118,7 @@
 <p>Flags: connection flags, <code>--run-id</code>.</p>
 
 <h2>piper validate</h2>
-<p>Compare source and target and report differences. Exit 5 on failure.</p>
+<p>Compare row counts, SQL foreign-key definitions, orphan checks, and preserved CHECK expressions. Numeric and JSON checks report planned types. They do not scan every value. Matching counts are not full equality. Exit 5 on failure.</p>
 <div class="docs-code">
   <div class="docs-code-bar"><span>example</span><button type="button" data-copy="piper validate">Copy</button></div>
   <pre><code>piper validate</code></pre>
